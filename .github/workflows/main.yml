@@ -19,20 +19,4 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: AUGLMod.dll
-          path: src/bin/Release/net6.0/AUGLMod.dll
-
-      - name: Download and extract BepInEx
-        run: |
-          wget -O BepInEx.zip https://builds.bepinex.dev/projects/bepinex_be/785/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.785%2B6abdba4.zip
-          unzip BepInEx.zip -d package
-          chmod -R 755 package
-
-      - name: Copy AUGLMod.dll to BepInEx/plugins
-        run: |
-          cp src/bin/Release/net6.0/AUGLMod.dll package/BepInEx/plugins/
-
-      - name: Upload AUGLMod.zip artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: AUGLMod.zip
-          path: package
+          path: bin/Release/net6.0/AUGLMod.dll
